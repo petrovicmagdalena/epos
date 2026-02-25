@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NutriBox | Personalizacija</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-orbs"></div>
+    <div class="bg-swoosh"></div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M7 10c0-2.5 2-5 5-5s5 2.5 5 5" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 11h16l-1.2 9H5.2L4 11Z" fill="rgba(165,184,35,.25)" stroke="#075043" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 16h6" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>NutriBox</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html">Početna</a>
+          <a href="plans.html">Planovi</a>
+          <a href="customize.html">Personalizacija</a>
+          <a href="checkout.html">Porudžbina</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="plans.html">Nazad</a>
+          <a class="btn btn-primary" href="checkout.html">Nastavi na porudžbinu</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Personalizacija</h2>
+      </div>
+
+      <div class="grid-2">
+        <!-- LEFT: FORM -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Kviz preferencija</h3>
+            <div class="helper">Ovo pomaže da porudžbina bude prilagođena (alergije, cilj, tip ishrane).</div>
+          </div>
+
+          <form id="prefsForm" class="form">
+            <div class="field">
+              <div class="label">Tip ishrane</div>
+              <select class="select" name="diet" required>
+                <option value="standard">Standard</option>
+                <option value="veggie">Vegetarijanska</option>
+                <option value="fit">Fit / kalorijski cilj</option>
+              </select>
+            </div>
+
+            <div class="split">
+              <div class="field">
+                <div class="label">Cilj</div>
+                <select class="select" name="goal" required>
+                  <option value="energija">Više energije</option>
+                  <option value="mrsavljenje">Mršavljenje</option>
+                  <option value="odrzavanje">Održavanje</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <div class="label">Nivo aktivnosti</div>
+                <select class="select" name="activity" required>
+                  <option value="nizak">Nizak</option>
+                  <option value="srednji">Srednji</option>
+                  <option value="visok">Visok</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Alergije / izbegavanje</div>
+              <input class="input" name="allergy" placeholder="npr. gluten, kikiriki, laktoza..."/>
+              <div class="helper">Ako nemaš, ostavi prazno.</div>
+            </div>
+
+            <div class="field">
+              <div class="label">Ukusi koje preferiraš</div>
+              <div class="chips" role="group" aria-label="Preferirani ukusi">
+                <label class="chip">
+                  <input type="checkbox" name="taste" value="blago"/>
+                  <span>Blago</span>
+                </label>
+                <label class="chip">
+                  <input type="checkbox" name="taste" value="ljuto"/>
+                  <span>Ljutkasto</span>
+                </label>
+                <label class="chip">
+                  <input type="checkbox" name="taste" value="mediteranski"/>
+                  <span>Mediteranski</span>
+                </label>
+                <label class="chip">
+                  <input type="checkbox" name="taste" value="proteinski"/>
+                  <span>Proteinski</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Dodatna napomena</div>
+              <textarea class="textarea" name="note" placeholder="npr. bez luka, više povrća, bez ljutog..."></textarea>
+            </div>
+
+            <div class="split">
+              <button class="btn btn-primary" type="submit">Sačuvaj</button>
+              <button id="prefsResetBtn" class="btn btn-ghost" type="button">Resetuj</button>
+            </div>
+
+            <div id="prefsToast" class="toast" aria-live="polite" aria-atomic="true"></div>
+          </form>
+        </div>
+
+        <!-- RIGHT: IMAGE + SUMMARY -->
+        <div class="side-stack">
+          <div class="card side-visual">
+            <div class="side-visual-frame">
+              <img src="assets/img2.png" alt="NutriBox healthy meal"/>
+            </div>
+            <div class="side-visual-badges">
+              <span class="badge">Personalizacija</span>
+              <span class="badge alt">MVP</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Tvoj rezime</h3>
+              <div class="helper">Ovo će se automatski dodati u porudžbinu.</div>
+            </div>
+
+            <div id="prefsSummary" class="summary">
+              <!-- JS popunjava -->
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="summary-actions">
+              <a class="btn btn-primary" href="checkout.html">Nastavi na porudžbinu</a>
+              <a class="btn btn-ghost" href="plans.html">Promeni plan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <small>NutriBox MVP • Personalizacija</small>
+        <small><a href="checkout.html">Nastavi na porudžbinu</a></small>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

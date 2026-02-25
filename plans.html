@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NutriBox | Planovi</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-orbs"></div>
+    <div class="bg-swoosh"></div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M7 10c0-2.5 2-5 5-5s5 2.5 5 5" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 11h16l-1.2 9H5.2L4 11Z" fill="rgba(165,184,35,.25)" stroke="#075043" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 16h6" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>NutriBox</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html">Početna</a>
+          <a href="plans.html">Planovi</a>
+          <a href="customize.html">Personalizacija</a>
+          <a href="checkout.html">Porudžbina</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="customize.html">Podesi preferencije</a>
+          <a class="btn btn-primary" href="checkout.html">Nastavi na porudžbinu</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Planovi ishrane</h2>
+      </div>
+ 
+      <!-- PLANS GRID -->
+     
+      <div id="plansGrid" class="grid-3"></div>
+      <!-- BENEFITS -->
+      <section class="mini-section">
+        <div class="mini-title">
+          <h3>Zašto NutriBox?</h3>
+        </div>
+
+        <div class="grid-3">
+          <div class="card benefit">
+            <div class="benefit-top">
+              <span class="benefit-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M14 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <strong>Jednostavan izbor</strong>
+            </div>
+            <p>Planovi su jasni, sa kratkim opisom, cenom i benefitima — bez komplikacija.</p>
+          </div>
+
+          <div class="card benefit">
+            <div class="benefit-top">
+              <span class="benefit-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 21s7-4.5 7-11a7 7 0 0 0-14 0c0 6.5 7 11 7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M12 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <strong>Dostava po terminu</strong>
+            </div>
+            <p>U checkout-u biraš grad, adresu i termin dostave (simulacija u MVP-u).</p>
+          </div>
+
+          <div class="card benefit">
+            <div class="benefit-top">
+              <span class="benefit-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <strong>NutriBox Score</strong>
+            </div>
+            <p>Brza procena nutritivne vrednosti obroka (u MVP-u prikazana kao koncept).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="mini-section">
+        <div class="mini-title">
+          <h3>Kako funkcioniše (MVP tok)</h3>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Izaberi plan</div>
+              <div class="step-sub">Odaberi Standard / Fit / Veggie  </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Podesi preferencije</div>
+              <div class="step-sub">Kviz pomaže da se jelovnik prilagodi cilju i navikama.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Kreiraj porudžbinu</div>
+              <div class="step-sub">Unesi podatke i potvrdi.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-cta">
+          <a class="btn btn-primary" href="customize.html">Idi na preferencije</a>
+          <a class="btn btn-ghost" href="checkout.html">Direktno na porudžbinu</a>
+        </div>
+      </section>
+
+
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <small>NutriBox MVP • Planovi</small>
+        <small><a href="index.html">Početna</a></small>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

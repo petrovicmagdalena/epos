@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NutriBox | Admin</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-orbs"></div>
+    <div class="bg-swoosh"></div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M7 10c0-2.5 2-5 5-5s5 2.5 5 5" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 11h16l-1.2 9H5.2L4 11Z" fill="rgba(165,184,35,.25)" stroke="#075043" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 16h6" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>NutriBox</span>
+        </a>
+
+        <div class="nav-actions">
+          <button class="btn btn-primary" id="btnReset" type="button">Reset podataka</button>
+          <button class="btn btn-ghost" id="btnLogout" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Admin panel (MVP)</h2>
+
+
+    </div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="Admin tabovi">
+        <button class="tab-btn is-active" type="button" data-tab="tab-diagrams" role="tab" aria-selected="true">
+          Dijagrami
+        </button>
+        <button class="tab-btn" type="button" data-tab="tab-orders" role="tab" aria-selected="false">
+          Porudžbine
+        </button>
+        <button class="tab-btn" type="button" data-tab="tab-users" role="tab" aria-selected="false">
+          Useri
+        </button>
+      </div>
+
+      <!-- ============ TAB: DIAGRAMS ============ -->
+      <section id="tab-diagrams" class="tab-panel is-active" role="tabpanel">
+        <!-- KPI -->
+        <section class="admin-kpis">
+          <div class="kpi card">
+            <div class="kpi-label">Ukupno porudžbina</div>
+            <div class="kpi-value" id="kpiTotal">0</div>
+            <div class="kpi-sub" id="kpiToday">Danas: 0</div>
+          </div>
+
+          <div class="kpi card">
+            <div class="kpi-label">Novo</div>
+            <div class="kpi-value" id="kpiNew">0</div>
+            <div class="kpi-sub">Status: novo</div>
+          </div>
+
+          <div class="kpi card">
+            <div class="kpi-label">U pripremi</div>
+            <div class="kpi-value" id="kpiPrep">0</div>
+            <div class="kpi-sub">Status: u pripremi</div>
+          </div>
+
+          <div class="kpi card">
+            <div class="kpi-label">Isporučeno</div>
+            <div class="kpi-value" id="kpiDone">0</div>
+            <div class="kpi-sub">Status: isporučeno</div>
+          </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="admin-charts">
+          <div class="card chart-card">
+            <div class="chart-head">
+              <h3>Status porudžbina</h3>
+              <div class="helper">Distribucija po statusu</div>
+            </div>
+
+            <div class="chart-grid">
+              <div class="chart-canvas">
+                <canvas id="chartStatus"></canvas>
+              </div>
+              <div class="chart-legend" id="legendStatus"></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-head">
+              <h3>Porudžbine po planovima</h3>
+              <div class="helper">Broj porudžbina po paketu</div>
+            </div>
+            <div class="chart-canvas">
+              <canvas id="chartPlans"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card chart-wide">
+            <div class="chart-head">
+              <h3>Porudžbine kroz vreme</h3>
+              <div class="helper">Poslednjih 14 dana (broj porudžbina/dan)</div>
+            </div>
+            <div class="chart-canvas chart-canvas-wide">
+              <canvas id="chartTime"></canvas>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ TAB: ORDERS ============ -->
+      <section id="tab-orders" class="tab-panel" role="tabpanel">
+        <section class="card admin-block">
+          <div class="admin-block-head">
+            <h3>Porudžbine</h3>
+            <div class="admin-tools">
+              <span class="pill" id="adminSessionPill">Session</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-admin">
+              <thead>
+                <tr>
+                  <th>Porudžbina</th>
+                  <th>Korisnik</th>
+                  <th>Plan</th>
+                  <th>Dostava</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ TAB: USERS ============ -->
+      <section id="tab-users" class="tab-panel" role="tabpanel">
+        <section class="card admin-block">
+          <div class="admin-block-head">
+            <h3>Admin korisnici</h3> 
+          </div>
+
+          <form id="adminCreateForm" class="form admin-form">
+            <div class="split">
+              <div class="field">
+                <div class="label">Username</div>
+                <input class="input" name="username" required placeholder="npr. ana"/>
+              </div>
+              <div class="field">
+                <div class="label">Lozinka</div>
+                <input class="input" name="password" required placeholder="npr. ana123"/>
+              </div>
+            </div>
+
+            <div class="split">
+              <div class="field">
+                <div class="label">Ime (opciono)</div>
+                <input class="input" name="name" placeholder="npr. Ana"/>
+              </div>
+              <div class="field">
+                <div class="label">Uloga</div>
+                <select class="select" name="role">
+                  <option value="admin">admin</option>
+                  <option value="moderator">moderator</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-center" type="submit">Dodaj admina</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="table table-admin">
+              <thead>
+                <tr>
+                  <th>Korisnik</th>
+                  <th>Uloga</th>
+                  <th>Akcija</th>
+                </tr>
+              </thead>
+              <tbody id="adminsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <small>NutriBox MVP • Admin</small>
+        <small><a href="checkout.html">Nova porudžbina</a></small>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NutriBox | Admin login</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-orbs"></div>
+    <div class="bg-swoosh"></div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M7 10c0-2.5 2-5 5-5s5 2.5 5 5" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 11h16l-1.2 9H5.2L4 11Z" fill="rgba(165,184,35,.25)" stroke="#075043" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 16h6" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>NutriBox</span>
+        </a>
+
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="index.html">Nazad</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Admin pristup  </h2> 
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Uloguj se</h3>
+          <form id="adminLoginForm" class="form">
+            <div class="field">
+              <div class="label">Korisničko ime</div>
+              <input class="input" name="username" required placeholder="admin"/>
+            </div>
+            <div class="field">
+              <div class="label">Lozinka</div>
+              <input class="input" name="password" type="password" required placeholder="admin123"/>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Uloguj se</button>
+          </form>
+        </div>
+
+        
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <small>NutriBox MVP • Admin login</small>
+        <small><a href="index.html">Početna</a></small>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

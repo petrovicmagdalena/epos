@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NutriBox | Porudžbina</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <div class="bg-orbs"></div>
+    <div class="bg-swoosh"></div>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M7 10c0-2.5 2-5 5-5s5 2.5 5 5" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 11h16l-1.2 9H5.2L4 11Z" fill="rgba(165,184,35,.25)" stroke="#075043" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 16h6" stroke="#075043" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>NutriBox</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html">Početna</a>
+          <a href="plans.html">Planovi</a>
+          <a href="customize.html">Personalizacija</a>
+          <a href="checkout.html">Porudžbina</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="plans.html">Promeni plan</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container section">
+      <div class="section-title">
+        <h2>Porudžbina  </h2>
+      </div>
+
+      <div class="grid-2">
+        <div id="cartSummary"></div>
+
+        <div class="card">
+          <h3>Podaci za dostavu</h3>
+          <form id="checkoutForm" class="form">
+            <div class="split">
+              <div class="field">
+                <div class="label">Ime i prezime</div>
+                <input class="input" name="name" required placeholder="npr. Ana Anićić"/>
+              </div>
+              <div class="field">
+                <div class="label">Telefon</div>
+                <input class="input" name="phone" required placeholder="npr. 06x/xxx-xxx"/>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Email</div>
+              <input class="input" name="email" type="email" required placeholder="npr. ana@mail.com"/>
+            </div>
+
+            <div class="split">
+              <div class="field">
+                <div class="label">Grad</div>
+                <input class="input" name="city" required placeholder="npr. Beograd"/>
+              </div>
+              <div class="field">
+                <div class="label">Termin dostave</div>
+                <select class="select" name="timeSlot" required>
+                  <option value="10:00-12:00">10:00–12:00</option>
+                  <option value="12:00-14:00">12:00–14:00</option>
+                  <option value="14:00-16:00">14:00–16:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Adresa</div>
+              <input class="input" name="address" required placeholder="Ulica i broj"/>
+            </div>
+
+            <div class="field">
+              <div class="label">Napomena za dostavu</div>
+              <input class="input" name="note" placeholder="npr. pozvoniti, sprat, ulaz..."/>
+            </div>
+
+            <div class="field">
+              <div class="label">Način plaćanja (MVP)</div>
+              <select class="select" name="payment" required>
+                <option value="gotovina">Gotovina pri dostavi</option>
+                <option value="kartica">Kartica (simulacija)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" type="submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6h15l-2 10H7L6 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="currentColor"/>
+                <path d="M17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="currentColor"/>
+              </svg>
+              Potvrdi porudžbinu
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <small>NutriBox MVP • Checkout</small>
+        <small><a href="admin.html">Admin prikaz</a></small>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
